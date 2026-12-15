@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Portfolio</title>
+  <style> nav {
+  background: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #facc15;
+  color: #0f172a;
+  border-radius: 6px;
+}
+ 
+.card-group {
+  display: flex;
+  gap: 20px;
+}
+.card {
+  background: #f1f5f9;
+  padding: 25px;
+  border-radius: 8px;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+  .card-group {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+ </style>
+</head>
+
+<body>
+  <nav>
+  <h2>Portfolio Saya</h2>
+  <ul><li><a href="#projects">Projects</a></li></ul>
+</nav>
+<header class="hero">
+  <h1 style="color: red;">Hi, I'm a Web Developer!</h1>
+  <a href="#projects" class="btn">View Projects</a>
+</header>
+<section class="card-group" id="projects">
+  <div class="card"><h3>Home</h3></div>
+  <div class="card"><h3>Project</h3></div>
+  <div class="card"><h3>Contact</h3></div>
+</section>
+
+  <!-- 2. Insert <header> & <section> here -->
+  <footer><p>&copy; 2026 nrlia_ika</p></footer>
+</body>
+</html>
