@@ -1,66 +1,1363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Portfolio</title>
-  <style> nav {
-  background: #1e293b;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 30px;
-}
-.btn {
-  display: inline-block;
-  padding: 12px 25px;
-  background: #facc15;
-  color: #0f172a;
-  border-radius: 6px;
-}
- 
-.card-group {
-  display: flex;
-  gap: 20px;
-}
-.card {
-  background: #f1f5f9;
-  padding: 25px;
-  border-radius: 8px;
-  flex: 1;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexander Vance | Senior Product & Strategy Executive</title>
+    <!-- Google Fonts: Inter for crisp corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --navy-700: #1e3a8a;
+            --blue-600: #2563eb;
+            --blue-50: #eff6ff;
+            --gold-500: #b45309;
+            --gold-100: #fef3c7;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 10px 25px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-@media (max-width: 768px) {
-  nav {
-    flex-direction: column;
-  }
-  .card-group {
-    flex-direction: column;
-  }
-  .btn {
-    width: 100%;
-  }
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
- </style>
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--slate-700);
+            background-color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+           2. BUTTONS & REUSABLE UI ELEMENTS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--navy-700);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-900);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--navy-900);
+            border-color: var(--slate-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--navy-700);
+            background-color: var(--slate-50);
+            color: var(--navy-700);
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--navy-700);
+            background-color: var(--blue-50);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 700;
+            color: var(--navy-900);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.0625rem;
+            color: var(--slate-600);
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           3. HEADER & CSS-ONLY RESPONSIVE NAVIGATION
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--navy-900);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-monogram {
+            width: 36px;
+            height: 36px;
+            background-color: var(--navy-900);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--gold-500);
+        }
+
+        /* Hidden Checkbox for CSS-Only Mobile Menu Toggle */
+        .nav-toggle-checkbox {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--navy-900);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--slate-600);
+            transition: var(--transition);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--navy-700);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--navy-700);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.25rem;
+            font-size: 0.875rem;
+        }
+
+        /* ==========================================================================
+           4. HOME / HERO SECTION WITH CORPORATE PROFILE PICTURE
+           ========================================================================== */
+        .hero-section {
+            padding: 5rem 0 5.5rem;
+            background: linear-gradient(180deg, var(--slate-50) 0%, var(--white) 100%);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--slate-700);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+        }
+
+        .hero-title {
+            font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+            font-weight: 700;
+            color: var(--navy-900);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-role {
+            display: block;
+            color: var(--navy-700);
+            font-size: clamp(1.15rem, 2vw, 1.45rem);
+            font-weight: 600;
+            margin-top: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--slate-600);
+            margin-bottom: 2rem;
+            max-width: 580px;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .metric-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            font-size: 0.8125rem;
+            color: var(--slate-600);
+            margin-top: 0.25rem;
+        }
+
+        /* Profile Card & Picture Frame */
+        .profile-card {
+            position: relative;
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            aspect-ratio: 4 / 4.4;
+        }
+
+        .profile-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .profile-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .profile-caption-info h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .profile-caption-info p {
+            font-size: 0.8125rem;
+            color: var(--slate-600);
+        }
+
+        .profile-badge-gold {
+            background-color: var(--gold-100);
+            color: var(--gold-500);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--radius-sm);
+            letter-spacing: 0.02em;
+        }
+
+        /* ==========================================================================
+           5. PROJECTS & PHOTO GALLERY SECTION
+           ========================================================================== */
+        .projects-section {
+            padding: 5.5rem 0;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4.5rem;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--slate-400);
+        }
+
+        .project-thumb {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background-color: var(--slate-100);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .project-card:hover .project-thumb img {
+            transform: scale(1.05);
+        }
+
+        .project-category {
+            position: absolute;
+            top: 0.85rem;
+            left: 0.85rem;
+            background-color: rgba(15, 23, 42, 0.88);
+            color: var(--white);
+            font-size: 0.725rem;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            border-radius: var(--radius-sm);
+            letter-spacing: 0.03em;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 0.65rem;
+            line-height: 1.35;
+        }
+
+        .project-desc {
+            font-size: 0.925rem;
+            color: var(--slate-600);
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--slate-100);
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate-700);
+            background-color: var(--slate-100);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Executive Photo Gallery Subsection */
+        .gallery-wrapper {
+            background-color: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+        }
+
+        .gallery-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .gallery-header p {
+            font-size: 0.925rem;
+            color: var(--slate-600);
+        }
+
+        .photo-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--slate-200);
+            background-color: var(--navy-900);
+        }
+
+        .gallery-item.featured {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+            opacity: 0.85;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.1) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.25rem;
+            color: var(--white);
+        }
+
+        .gallery-overlay span {
+            font-size: 0.725rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* ==========================================================================
+           6. CONTACT SECTION
+           ========================================================================== */
+        .contact-section {
+            padding: 5.5rem 0;
+            background-color: var(--slate-50);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background-color: var(--navy-900);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+        }
+
+        .contact-info-card > p {
+            color: var(--slate-400);
+            font-size: 0.95rem;
+            margin-bottom: 2.25rem;
+            line-height: 1.65;
+        }
+
+        .contact-details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #fbbf24;
+        }
+
+        .contact-detail-item h4 {
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate-400);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail-item p,
+        .contact-detail-item a {
+            font-size: 0.975rem;
+            font-weight: 500;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .contact-detail-item a:hover {
+            color: #fbbf24;
+        }
+
+        .office-hours-box {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.85rem;
+            color: var(--slate-400);
+        }
+
+        /* Contact Form Card */
+        .contact-form-card {
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.35rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--navy-900);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            color: var(--navy-900);
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--navy-700);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           7. CORPORATE FOOTER
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--navy-900);
+            color: var(--slate-400);
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--navy-800);
+        }
+
+        .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-nav a {
+            font-size: 0.9rem;
+            color: var(--slate-400);
+            transition: var(--transition);
+        }
+
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--navy-700);
+            border-color: var(--navy-700);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.75rem;
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .profile-card {
+                max-width: 440px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .photo-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item.featured {
+                grid-column: span 2;
+                grid-row: span 1;
+                aspect-ratio: 16 / 9;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* CSS-Only Mobile Navigation Drawer */
+            .nav-toggle-label {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 0 1.5rem;
+                max-height: 0;
+                overflow: hidden;
+                border-bottom: 1px solid transparent;
+                box-shadow: var(--shadow-lg);
+                transition: max-height 0.35s ease, padding 0.35s ease;
+            }
+
+            .nav-toggle-checkbox:checked ~ .nav-menu {
+                max-height: 360px;
+                padding: 1.25rem 1.5rem 1.75rem;
+                border-bottom-color: var(--slate-200);
+            }
+
+            /* Animate Hamburger Icon into 'X' */
+            .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .nav-link {
+                display: block;
+                width: 100%;
+                padding: 0.5rem 0;
+                font-size: 1rem;
+            }
+
+            .nav-cta {
+                width: 100%;
+                padding: 0.75rem;
+            }
+
+            .hero-section {
+                padding: 3.5rem 0 4rem;
+            }
+
+            .hero-metrics {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-wrapper {
+                padding: 1.5rem;
+            }
+
+            .photo-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.featured {
+                grid-column: span 1;
+                aspect-ratio: 4 / 3;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-info-card,
+            .contact-form-card {
+                padding: 1.75rem;
+            }
+
+            .footer-top,
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
-
 <body>
-  <nav>
-  <h2>Portfolio Saya</h2>
-  <ul><li><a href="#projects">Projects</a></li></ul>
-</nav>
-<header class="hero">
-  <h1 style="color: red;">Hi, I'm a Web Developer!</h1>
-  <a href="#projects" class="btn">View Projects</a>
-</header>
-<section class="card-group" id="projects">
-  <div class="card"><h3>Home</h3></div>
-  <div class="card"><h3>Project</h3></div>
-  <div class="card"><h3>Contact</h3></div>
-</section>
 
-  <!-- 2. Insert <header> & <section> here -->
-  <footer><p>&copy; 2026 nrlia_ika</p></footer>
+    <!-- ======================================================================
+         HEADER & NAVIGATION BAR
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" aria-label="Alexander Vance Home">
+                <span class="brand-monogram">AV</span>
+                <span>Alexander Vance</span>
+            </a>
+
+            <!-- CSS-only mobile menu toggle -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle Navigation">
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary nav-cta">Hire Me</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN BODY CONTENT
+         ====================================================================== -->
+    <main>
+
+        <!-- 1. HOME / HERO SECTION -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="availability-badge">
+                        <span class="status-dot"></span>
+                        <span>Available for Executive Advisory &amp; Consulting</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Nur Alia Syafiqah
+                        <span class="hero-role">Principal Digital Strategy &amp; Enterprise Product Director</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Partnering with Fortune 500 enterprises and high-growth technology leaders to architect scalable digital platforms, streamline operational workflows, and deliver measurable commercial outcomes.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">Explore Case Studies</a>
+                        <a href="#contact" class="btn btn-outline">Schedule Consultation</a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div>
+                            <div class="metric-value">12+ Yrs</div>
+                            <div class="metric-label">Enterprise Leadership</div>
+                        </div>
+                        <div>
+                            <div class="metric-value">$140M+</div>
+                            <div class="metric-label">Client Revenue Impact</div>
+                        </div>
+                        <div>
+                            <div class="metric-value">45+</div>
+                            <div class="metric-label">Global Launches</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corporate Profile Picture Card -->
+                <div class="profile-card">
+                    <div class="profile-image-wrapper">
+                        <img 
+                            src="media/img/profile picture.jpg"
+                            alt="Portrait of Alexander Vance, Principal Digital Strategy Director"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x660/1e293b/ffffff?text=Alexander+Vance';"
+                        >
+                    </div>
+                    <div class="profile-caption">
+                        <div class="profile-caption-info">
+                            <h2>Alia, Final Year Student</h2>
+                            <p>Kuala Lumpur &bull; Singapore &bull; London</p>
+                        </div>
+                        <span class="profile-badge-gold">EXECUTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PROJECTS & PHOTO GALLERY SECTION -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Selected Portfolio</span>
+                    <h2 class="section-title">Strategic Initiatives &amp; Enterprise Case Studies</h2>
+                    <p class="section-subtitle">
+                        A curated overview of flagship digital transformations, financial platforms, and operational governance programs led across global markets.
+                    </p>
+                </div>
+
+                <!-- Case Studies Grid -->
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <div class="project-thumb">
+                            <span class="project-category">FinTech &amp; Banking</span>
+                            <img 
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                                alt="Enterprise Treasury & Analytics Platform"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f172a/ffffff?text=Enterprise+Treasury+Platform';"
+                            >
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Aegis Global Treasury &amp; Liquidity Portal</h3>
+                            <p class="project-desc">
+                                Redesigned a multi-currency institutional treasury dashboard serving 1,800+ corporate clients, reducing reconciliation latency by 42%.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Product Strategy</span>
+                                <span class="tag">FinTech</span>
+                                <span class="tag">Design Systems</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <div class="project-thumb">
+                            <span class="project-category">Supply Chain</span>
+                            <img 
+                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                                alt="APAC Logistics Control Tower"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e3a8a/ffffff?text=APAC+Logistics+Control+Tower';"
+                            >
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Meridian APAC Supply Chain Control Tower</h3>
+                            <p class="project-desc">
+                                Spearheaded end-to-end digital visibility across 14 regional distribution hubs, cutting freight bottlenecks and saving $6.4M annually.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Enterprise SaaS</span>
+                                <span class="tag">Data Visualization</span>
+                                <span class="tag">Operations</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <div class="project-thumb">
+                            <span class="project-category">Corporate Governance</span>
+                            <img 
+                                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
+                                alt="ESG Compliance & Reporting Suite"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/334155/ffffff?text=ESG+Reporting+Suite';"
+                            >
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Vanguard ESG &amp; Regulatory Reporting Suite</h3>
+                            <p class="project-desc">
+                                Architected an automated sustainability auditing workflow for publicly listed conglomerates to streamline quarterly board disclosures.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Compliance</span>
+                                <span class="tag">Cloud Architecture</span>
+                                <span class="tag">B2B</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Corporate Photo Gallery -->
+                <div id="gallery" class="gallery-wrapper">
+                    <div class="gallery-header">
+                        <div>
+                            <h3>Executive Photo Gallery &amp; Field Highlights</h3>
+                            <p>Keynote engagements, product workshops, and corporate leadership summits.</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-gallery-grid">
+                        <!-- Featured Large Gallery Photo -->
+                        <figure class="gallery-item featured">
+                            <img 
+                                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Executive Boardroom Strategy Session"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/ffffff?text=Boardroom+Strategy+Summit';"
+                            >
+                            <figcaption class="gallery-overlay">
+                                <span>Leadership Summit</span>
+                                <h4>Annual Digital Transformation Boardroom Briefing — Singapore</h4>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Gallery Item 2 -->
+                        <figure class="gallery-item">
+                            <img 
+                                src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=80" 
+                                alt="Product Architecture Workshop"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/1e293b/ffffff?text=Product+Workshop';"
+                            >
+                            <figcaption class="gallery-overlay">
+                                <span>Workshop</span>
+                                <h4>Cross-Functional Product Sprint</h4>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Gallery Item 3 -->
+                        <figure class="gallery-item">
+                            <img 
+                                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" 
+                                alt="Client Partnership Signing"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/1e3a8a/ffffff?text=Client+Advisory';"
+                            >
+                            <figcaption class="gallery-overlay">
+                                <span>Advisory</span>
+                                <h4>Enterprise Stakeholder Alignment</h4>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Gallery Item 4 -->
+                        <figure class="gallery-item">
+                            <img 
+                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" 
+                                alt="Corporate Headquarters Workspace"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/334155/ffffff?text=Regional+HQ';"
+                            >
+                            <figcaption class="gallery-overlay">
+                                <span>Headquarters</span>
+                                <h4>Kuala Lumpur Innovation Hub</h4>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Gallery Item 5 -->
+                        <figure class="gallery-item">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" 
+                                alt="FinTech Forum Keynote"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/0f172a/ffffff?text=FinTech+Forum';"
+                            >
+                            <figcaption class="gallery-overlay">
+                                <span>Keynote</span>
+                                <h4>APAC FinTech Leadership Forum</h4>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Get In Touch</span>
+                    <h2 class="section-title">Initiate a Strategic Conversation</h2>
+                    <p class="section-subtitle">
+                        Whether you are planning an enterprise product overhaul, seeking board-level advisory, or exploring executive leadership opportunities, reach out directly below.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Direct Corporate Contact Card -->
+                    <aside class="contact-info-card">
+                        <h3>Corporate Contact Details</h3>
+                        <p>
+                            Direct inquiries are reviewed daily. Expect a formal response within one business day.
+                        </p>
+
+                        <div class="contact-details-list">
+                            <div class="contact-detail-item">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Executive Email</h4>
+                                    <a href="mailto:alexander.vance@vanceadvisory.com">alexander.vance@vanceadvisory.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Primary Office</h4>
+                                    <p>Level 28, Menara Prestige, Kuala Lumpur &amp; Marina Bay, Singapore</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="contact-icon-box" aria-hidden="true">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>LinkedIn Network</h4>
+                                    <a href="#contact">linkedin.com/in/alexandervance-exec</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="office-hours-box">
+                            <strong>Consultation Hours:</strong> Monday – Friday, 09:00 – 18:00 (GMT+8)
+                        </div>
+                    </aside>
+
+                    <!-- Styled Contact Form -->
+                    <div class="contact-form-card">
+                        <form action="#contact" method="get">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="full-name" class="form-label">Full Name *</label>
+                                    <input type="text" id="full-name" name="name" class="form-control" placeholder="e.g., Sarah Jenkins" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="work-email" class="form-label">Corporate Email *</label>
+                                    <input type="email" id="work-email" name="email" class="form-control" placeholder="s.jenkins@enterprise.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Inquiry Subject *</label>
+                                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g., Enterprise Product Strategy Advisory" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Project Scope / Message *</label>
+                                <textarea id="message" name="message" class="form-control" placeholder="Outline your organization's objectives, timeline, and key deliverables..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary form-submit-btn">Send Executive Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         CORPORATE FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#home" class="footer-brand">
+                    <span class="brand-monogram">AV</span>
+                    <span>Alexander Vance</span>
+                </a>
+
+                <ul class="footer-nav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#gallery">Photo Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="footer-socials">
+                    <a href="#contact" class="social-link" aria-label="LinkedIn">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:alexander.vance@vanceadvisory.com" class="social-link" aria-label="Email">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Alexander Vance Advisory. All rights reserved.</p>
+                <p>Built with pure HTML5 &amp; CSS3 &bull; Executive Portfolio Edition</p>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
